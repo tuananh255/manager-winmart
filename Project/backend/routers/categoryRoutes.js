@@ -1,0 +1,11 @@
+const express = require("express");
+const router = express.Router();
+const categoryController = require("../controllers/categoryController.controller");
+
+router.get("/getall", categoryController.getAllCategories);
+router.get("/get/:id", categoryController.getCategory);
+router.post("/create", categoryController.createCategory);
+router.put("/update/:id", categoryController.updateCategory);
+router.delete("/delete/:id", categoryController.deleteCategory);
+
+module.exports = router;

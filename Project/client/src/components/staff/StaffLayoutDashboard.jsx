@@ -1,0 +1,76 @@
+import { useState } from "react";
+import { Outlet, Link, useLocation } from "react-router-dom";
+import { menuStaff } from "../../data";
+import HeaderStaff from "./HeaderStaff";
+import { FiMenu, FiX } from "react-icons/fi";
+
+export default function StaffLayoutDashboard() {
+  const location = useLocation();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-gray-50">
+      {/* Header */}
+      <HeaderStaff onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
+
+      <div className="flex flex-1">
+        {/* Sidebar */}
+        <nav
+          className={`
+            fixed inset-y-0 left-0 z-30 w-60 bg-orange-50 border-r border-orange-200 p-4 flex flex-col gap-2
+            transform transition-transform duration-200 ease-in-out
+            ${sidebarOpen ? "translate-x-0" : "-translate-x-full"} 
+            sm:translate-x-0 sm:static sm:inset-auto
+          `}
+        >
+          <div className="flex justify-between items-center mb-4 sm:hidden">
+            <h2 className="font-bold text-lg text-orange-700">Menu</h2>
+            <button onClick={() => setSidebarOpen(false)}>
+              <FiX size={20} />
+            </button>
+          </div>
+
+          {menuStaff.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`flex items-center gap-3 px-3 py-3 rounded-md font-medium transition-colors duration-200 border-l-4 ${
+                  location.pathname === item.path
+                    ? "bg-white text-orange-700 border-orange-500 shadow-sm"
+                    : "text-orange-800 border-transparent hover:bg-white hover:text-orange-600 hover:border-orange-400"
+                }`}
+                onClick={() => setSidebarOpen(false)}
+              >
+                <Icon size={18} />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Overlay khi sidebar mở trên mobile */}
+        {sidebarOpen && (
+          <div
+            className="fixed inset-0 bg-black/30 z-20 sm:hidden"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+
+        {/* Nội dung chính */}
+        <main className="flex-1 p-6 bg-white rounded-tl-3xl">
+          <Outlet />
+        </main>
+      </div>
+
+      {/* Nút mở sidebar cho mobile */}
+      <button
+        className="fixed bottom-4 left-4 z-40 sm:hidden bg-orange-600 text-white p-3 rounded-full shadow-lg"
+        onClick={() => setSidebarOpen(true)}
+      >
+        <FiMenu size={20} />
+      </button>
+    </div>
+  );
+}
