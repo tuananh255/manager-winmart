@@ -20,8 +20,9 @@ const orderSchema = new mongoose.Schema(
       },
     ],
     totalAmount: { type: Number, required: true },
-    paymentMethod: { type: String, enum: ["cash", "card", "momo"], default: "cash" },
-    status: { type: String, enum: ["pending", "paid", "canceled"], default: "pending" },
+    paymentMethod: { type: String, enum: ["cash", "momo"], default: "cash" },
+    status: { type: String, enum: ["Đang xử lý", "Đã giao", "Đã hủy"], default: "Đang xử lý" }
+
   },
   { timestamps: true }
 );

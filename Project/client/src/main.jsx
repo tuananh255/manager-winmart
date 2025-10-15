@@ -5,6 +5,7 @@ import { BrowserRouter } from "react-router-dom";
 import { ClerkProvider } from '@clerk/clerk-react'
 import { HelmetProvider } from "react-helmet-async";
 import ScrollToTop from './components/ScrollToTop.jsx'
+import { CartProvider } from "./context/CartContext.jsx";
 
  const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
 
@@ -17,7 +18,9 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <ScrollToTop>
         <HelmetProvider>
-          <App />
+          <CartProvider>
+            <App />
+          </CartProvider>
         </HelmetProvider>
       </ScrollToTop>
     </BrowserRouter>,

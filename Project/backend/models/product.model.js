@@ -7,7 +7,14 @@ Liên kết với Category để biết sản phẩm thuộc loại nào.
 Lưu tồn kho theo từng Branch (Chi nhánh).
 👉 Ví dụ: Cà chua thuộc danh mục "Rau củ quả", tồn kho chi nhánh Quận 1: 120kg.
 */
-
+const reviewSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true },           // Tên người đánh giá
+    comment: { type: String, required: true },        // Nội dung
+    rating: { type: Number, required: true, min: 1, max: 5 }, // Số sao
+  },
+  { timestamps: true }
+);
 const productSchema = new mongoose.Schema(
   {
     name: { type: String, required: true },
@@ -19,9 +26,20 @@ const productSchema = new mongoose.Schema(
     description: { type: String },
     images: [{ type: String }],
     expiryDate: { type: Date },
+     reviews: [reviewSchema],
+     averageRating: { type: Number, default: 0 },
   },
   { timestamps: true }
 );
+productSchema.pre("save", function (next) {
+  if (this.reviews && this.reviews.length > 0) {
+    const total = this.reviews.reduce((sum, r) => sum + r.rating, 0);
+    this.averageRating = total / this.reviews.length;
+  } else {
+    this.averageRating = 0;
+  }
+  next();
+});
 productSchema.virtual("totalStock", {
   ref: "Inventory",
   localField: "_id",

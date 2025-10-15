@@ -3,7 +3,6 @@ import HomePage from './pages/HomePage'
 import NotFound from './pages/NotFound'
 import Contact from './pages/Contact'
 import About from './pages/About'
-import Cart from './pages/Cart'
 import ProtectedRoute from './components/ProtectedRoute'
 import AdminLayout from './components/admin/AdminLayout'
 import AdminLayoutDashboard from './components/admin/AdminLayoutDashboard'
@@ -49,6 +48,13 @@ import ImportPage from './pages/staff/ImportPage'
 import InvoiceList from './pages/staff/InvoiceList'
 import InvoiceDetail from './pages/staff/InvoiceDetail'
 import PurchaseOrdersPage from './pages/admin/PurchaseOrdersPage'
+import CartPage from './pages/auth/CartPage'
+import ProductDetail from './pages/auth/ProductDetail'
+import PromotionPage from './pages/auth/PromotionPage'
+import CategoryPage from './pages/auth/CategryPage'
+import OrderHistory from './pages/auth/OrderHistory'
+import CheckoutPage from './pages/auth/CheckoutPage'
+import PaymentSuccess from './pages/auth/PaymentSuccess'
 
 function App() {
   const { user } = useUser();
@@ -58,10 +64,16 @@ function App() {
       {user && <SyncCustomer />}
       <Routes>
         <Route element={<MainLayout />}>
-          <Route path="/" element={<HomePage/>} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/gioi-thieu" element={<About/>} />
           <Route path="/lien-he" element={<Contact/>} />
-          <Route path="/gio-hang" element={<Cart/>} />
+          <Route path="/san-pham/:id" element={<ProductDetail/>} />
+          <Route path="/gio-hang" element={<CartPage/>} />
+          <Route path="/khuyen-mai" element={<PromotionPage/>} />
+          <Route path="/danh-muc/:slug" element={<CategoryPage/>} />
+          <Route path="/lich-su-dat-hang" element={<OrderHistory/>} />
+          <Route path="/thanh-toan" element={<CheckoutPage/>} />
+          <Route path="/thanh-toan-thanh-cong" element={<PaymentSuccess/>} />
           <Route path="*" element={<NotFound />} />
         </Route>
      

@@ -77,11 +77,25 @@ const createOrder = async (req, res) => {
       products,
       totalAmount,
       paymentMethod,
-      status: "paid",
+      status: "Đang xử lý",
     });
 
     // 5️⃣ Cập nhật doanh thu chi nhánh
     await Branch.findByIdAndUpdate(branch, { $inc: { revenue: totalAmount } });
+
+
+    // req.io.to("admin").emit("newOrder", {
+    //   message: "Có đơn hàng mới!",
+    //   order: newOrder,
+    //   customer: existingCustomer,
+    // });
+
+    // req.io.to("staff").emit("newOrder", {
+    //   message: "Có đơn hàng mới!",
+    //   order: newOrder,
+    //   customer: existingCustomer,
+    // });
+
 
     res.status(201).json({
       message: "Tạo đơn hàng thành công",
